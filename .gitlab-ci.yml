@@ -15,8 +15,8 @@ pass everything:
   variables:
     STATE_RESOURCE_GROUP: s3-pass-everything
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/pass-everything.tfstate
   trigger:
     strategy: depend
@@ -28,7 +28,7 @@ dont pass region:
   variables:
     STATE_RESOURCE_GROUP: s3-dont-pass-region
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/dont-pass-region.tfstate
   trigger:
     strategy: depend
@@ -40,7 +40,7 @@ dont pass bucket:
   variables:
     STATE_RESOURCE_GROUP: s3-dont-pass-bucket
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/dont-pass-bucket.tfstate
   trigger:
     strategy: depend

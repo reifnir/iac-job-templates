@@ -48,12 +48,12 @@ checkov scan:
         export TERRAFORM_DIR="./terraform";
       fi
       if [ -z "${TERRAFORM_STATE_REGION}" ]; then
-        echo "TERRAFORM_STATE_REGION was unset, defaulting to '${TERRAFORM_STATE_REGION_CURRENT}'";
-        export TERRAFORM_STATE_REGION="${TERRAFORM_STATE_REGION_CURRENT}";
+        echo "TERRAFORM_STATE_REGION was unset, defaulting to '${TERRAFORM_STATE_REGION_ROOT_CURRENT}'";
+        export TERRAFORM_STATE_REGION="${TERRAFORM_STATE_REGION_ROOT_CURRENT}";
       fi
       if [ -z "${TERRAFORM_STATE_BUCKET}" ]; then
-        echo "TERRAFORM_STATE_BUCKET was unset, defaulting to '${TERRAFORM_STATE_BUCKET_CURRENT}'";
-        export TERRAFORM_STATE_BUCKET="${TERRAFORM_STATE_BUCKET_CURRENT}";
+        echo "TERRAFORM_STATE_BUCKET was unset, defaulting to '${TERRAFORM_STATE_BUCKET_ROOT_CURRENT}'";
+        export TERRAFORM_STATE_BUCKET="${TERRAFORM_STATE_BUCKET_ROOT_CURRENT}";
       fi
     - |
       echo "Terraform variables:"
