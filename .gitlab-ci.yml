@@ -7,13 +7,16 @@ workflow:
 stages:
   - test
 
+variables:
+  AWS_ACCOUNT_ID: $AWS_ACCOUNT_ID_ROOT
+
 pass everything:
   stage: test
   variables:
     STATE_RESOURCE_GROUP: s3-pass-everything
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/pass-everything.tfstate
   trigger:
     strategy: depend
@@ -25,7 +28,7 @@ dont pass region:
   variables:
     STATE_RESOURCE_GROUP: s3-dont-pass-region
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/dont-pass-region.tfstate
   trigger:
     strategy: depend
@@ -37,7 +40,7 @@ dont pass bucket:
   variables:
     STATE_RESOURCE_GROUP: s3-dont-pass-bucket
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/dont-pass-bucket.tfstate
   trigger:
     strategy: depend
@@ -54,8 +57,8 @@ default resource group concurrency 1:
   variables:
     APPLY_TERRAFORM_WHEN: never
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/default-resource-group-concurrency.tfstate
   trigger:
     strategy: depend
@@ -67,8 +70,8 @@ default resource group concurrency 2:
   variables:
     APPLY_TERRAFORM_WHEN: never
     TERRAFORM_DIR: tests/aws-simple
-    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_CURRENT
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_REGION: $TERRAFORM_STATE_REGION_ROOT_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/aws-simple/default-resource-group-concurrency.tfstate
   trigger:
     strategy: depend
@@ -91,7 +94,7 @@ dont pass terraform dir:
   stage: test
   variables:
     STATE_RESOURCE_GROUP: s3-dont-pass-terraform-dir
-    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_CURRENT
+    TERRAFORM_STATE_BUCKET: $TERRAFORM_STATE_BUCKET_ROOT_CURRENT
     TERRAFORM_STATE_KEY: $CI_PROJECT_PATH/tests/terraform/dont-pass-terraform-dir.tfstate
   trigger:
     strategy: depend
